@@ -1,3 +1,28 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.grid-container {
+  display: grid;
+  grid-template-areas:
+    "grid1 grid2 grid3"
+    "grid1 grid2 grid3"
+    "grid1 grid2 grid3"
+    "grid4 grid2 grid3"
+    "grid4 grid2 grid3"
+    "grid4 grid5 grid3"
+    "grid4 grid5 grid3"
+    "grid4 grid5 grid3"
+    "grid4 grid5 grid3";
+  gap: 1.5rem;
+}
+
+.grid1  { grid-area: grid1; }
+.grid2  { grid-area: grid2; }
+.grid3  { grid-area: grid3; }
+.grid4  { grid-area: grid4; }
+.grid5  { grid-area: grid5; }
+
+.bg-gradient {
+    background: linear-gradient(135deg, #111111 3%, #212121 44%, #444444 80%, #777777 100%);
+}
