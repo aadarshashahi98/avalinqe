@@ -4,6 +4,7 @@ import { IoSearch } from "react-icons/io5";
 import { CiShoppingCart } from "react-icons/ci";
 import { FiUser } from "react-icons/fi";
 import header from "../images/header-cover.jpg"
+import { useLocation } from "react-router-dom"
 
 import hoodies from "../images/category-images/hoodies.png"
 import tshirts from "../images/category-images/tshirts.png"
@@ -15,6 +16,8 @@ import socks from "../images/category-images/socks.png"
 import jackets from "../images/category-images/jackets.png"
 
 function Header() {
+
+    const location = useLocation()
 
     const imageWithCategory = [{
         img: hoodies,
@@ -76,7 +79,7 @@ function Header() {
                     <i className="text-3xl"><FiUser/></i>
                 </div>
             </div>
-            <div className="bg-cover bg-center bg-no-repeat h-[70vh] mt-5" style={{backgroundImage: `url(${header})`}}>
+            <div className={`bg-cover bg-center bg-no-repeat h-[70vh] mt-5 ${(location.pathname === "/"? null : "hidden")}`} style={{backgroundImage: `url(${header})`}}>
                 <div className="bg-black/50 h-full p-10 flex flex-col justify-center items-start">
                     <div className="w-[45vw]">
                         <h1 className="text-4xl my-5">Premium Corporate Collection</h1>
@@ -88,7 +91,7 @@ function Header() {
                     </div>
                 </div>
             </div>
-            <div className="flex justify-center transform -translate-y-20">
+            <div className={`flex justify-center transform -translate-y-20 ${(location.pathname === "/"? null : "hidden")}`}>
                 <ul className="w-[60vw] h-[20vh] rounded-lg p-5 bg-white flex justify-between gap-10 px-10">
                     {
                         imageWithCategory.map((item, index) =>
